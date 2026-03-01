@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16 Button Melody Grid</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <button type="button" id="play-edit-toggle" aria-pressed="false">Play</button>
+      <label>
+        BPM
+        <input type="number" id="bpm" value="120" min="20" max="400" step="1">
+      </label>
+      <label>
+        Loop beats
+        <input type="number" id="loop-beats" value="8" min="1" max="64" step="1">
+      </label>
+      <label>
+        Volume
+        <input type="number" id="volume" value="50" min="0" max="100" step="1">
+      </label>
+    </header>
+
+    <main class="grid-container">
+      <div id="button-grid" class="button-grid" role="group" aria-label="Melody buttons"></div>
+    </main>
+
+    <footer class="bottom-bar" aria-live="polite">
+      <div class="bottom-left">
+        <button type="button" id="show-all-btn">Show All Melodies</button>
+        <button type="button" id="clear-btn">Clear</button>
+      </div>
+      <span id="beat-count">Beat — / —</span>
+    </footer>
+  </div>
+
+  <!-- Button editor modal -->
+  <div id="editor-modal" class="modal" role="dialog" aria-labelledby="editor-title" aria-hidden="true">
+    <div class="modal-content">
+      <h2 id="editor-title">Edit Button</h2>
+      <div class="modal-body">
+        <label>
+          Mode
+          <select id="editor-mode">
+            <option value="shot">shot</option>
+            <option value="loop">loop</option>
+          </select>
+        </label>
+        <label>
+          Melody
+          <textarea id="editor-melody" rows="3"></textarea>
+        </label>
+        <div id="editor-warnings" class="warnings" aria-live="polite"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="editor-save">Save</button>
+        <button type="button" id="editor-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Show All Melodies modal -->
+  <div id="all-modal" class="modal" role="dialog" aria-labelledby="all-title" aria-hidden="true">
+    <div class="modal-content modal-content-wide">
+      <h2 id="all-title">Show All Melodies</h2>
+      <div class="modal-body">
+        <textarea id="all-textarea" rows="24" spellcheck="false"></textarea>
+        <div id="all-errors" class="warnings" aria-live="polite"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="all-apply">Apply</button>
+        <button type="button" id="all-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

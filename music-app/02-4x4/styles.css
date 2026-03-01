@@ -1,0 +1,296 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+/* Top bar */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.top-bar label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+.top-bar input[type="number"] {
+  width: 4rem;
+  padding: 0.35rem 0.5rem;
+  background: #1a1a1a;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.top-bar input:focus {
+  outline: none;
+  border-color: #888;
+}
+
+.top-bar button {
+  padding: 0.5rem 0.75rem;
+  background: #222;
+  border: 1px solid #555;
+  border-radius: 4px;
+  color: #eee;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.top-bar button:hover {
+  background: #333;
+  border-color: #666;
+}
+
+#play-edit-toggle[aria-pressed="true"] {
+  background: #444;
+  border-color: #888;
+}
+
+/* 4x4 grid */
+.grid-container {
+  display: flex;
+  justify-content: center;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.grid-btn {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #111;
+  color: #ccc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  transition: border-color 0.1s, background 0.1s;
+}
+
+.grid-btn:hover {
+  border-color: #fff;
+  background: #1a1a1a;
+}
+
+.app.edit-mode .grid-btn {
+  border-color: #c00;
+}
+
+.app.edit-mode .grid-btn:hover {
+  border-color: #f33;
+}
+
+.grid-btn.loop-wait {
+  animation: blink-red 0.25s ease-in-out infinite alternate;
+}
+
+.grid-btn.loop-playing {
+  border-color: #888;
+  background: #222;
+}
+
+@keyframes blink-red {
+  from { background: #111; border-color: #fff; }
+  to   { background: #400; border-color: #c00; }
+}
+
+/* Indicator dots inside button (4x4 layout, max 16) */
+.indicator-dots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2px;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+}
+
+.indicator-dots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.indicator-dots .dot.filled {
+  background: #fff;
+}
+/* Modals */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.modal[aria-hidden="false"] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-content {
+  background: #1a1a1a;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 1.25rem;
+  min-width: 320px;
+  max-width: 90vw;
+}
+
+.modal-content-wide {
+  min-width: 400px;
+  max-width: 95vw;
+}
+
+.modal-content h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #eee;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.modal-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #ccc;
+  font-size: 0.9rem;
+}
+
+.modal-body select,
+.modal-body textarea {
+  padding: 0.5rem;
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.modal-body textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.modal-body select:focus,
+.modal-body textarea:focus {
+  outline: none;
+  border-color: #888;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.modal-footer button {
+  padding: 0.5rem 1rem;
+  background: #333;
+  border: 1px solid #555;
+  border-radius: 4px;
+  color: #eee;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.modal-footer button:hover {
+  background: #444;
+}
+
+.warnings {
+  font-size: 0.85rem;
+  color: #c84;
+  min-height: 1.2em;
+}
+
+#all-textarea {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+.bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.bottom-left {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.bottom-bar button {
+  padding: 0.5rem 0.75rem;
+  background: #222;
+  border: 1px solid #555;
+  border-radius: 4px;
+  color: #eee;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.bottom-bar button:hover {
+  background: #333;
+  border-color: #666;
+}
+
+.bottom-bar {
+  color: #888;
+  font-size: 0.9rem;
+  min-height: 1.5rem;
+}
+
+#beat-count {
+  font-variant-numeric: tabular-nums;
+}
